@@ -21,10 +21,13 @@ window.MN_CONFIG = {
   BRAND_SUB: '복슬 팩폭 강아지 도사 · 시크 턱시도냥 도사',
   SITE_URL: 'meongnyang-saju',
 
-  // ── 안내·푸터 ─────────────────────────────
-  FOOTER_OWNER: '상호 : 멍냥사주 (예시)',
-  FOOTER_BUSINESS: '사업자등록번호 : 000-00-00000 (예시)',
-  FOOTER_CONTACT: '문의 : help@example.com (예시)',
+  // ── 사업자 정보 (푸터 공통 영역) ─────────────
+  // 값이 "(" 로 시작하면 라벨 없이 그대로 표시됩니다.
+  // → 확인된 값을 넣으면 "사업자등록번호 : 123-45-67890" 처럼 라벨이 붙습니다.
+  FOOTER_BUSINESS: '상호 블랙 레몬(black remon) · 대표 이도연',
+  FOOTER_ADDRESS: '(주소는 확인 후 입력)',
+  FOOTER_CONTACT: 'dolee0726@naver.com',
+  FOOTER_REGNO: '(사업자등록번호 확인 후 입력)',
   FOOTER_NOTE: '이 서비스는 재미로 보는 사주 해석이며, 의학적·법률적·투자 판단의 근거가 아닙니다.',
 
   // 계산 기준 안내 (만세력 근거)
