@@ -348,6 +348,10 @@
     $('#codeInput').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); }
     });
+    $('#codeInput').addEventListener('blur', function () {
+      var canon = normalizeCode(this.value);
+      if (canon) this.value = canon;
+    });
     $('#codeInput').addEventListener('input', function () {
       var el = this, pos = el.selectionStart;
       var v = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
