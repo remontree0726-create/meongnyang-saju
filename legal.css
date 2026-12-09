@@ -34,7 +34,7 @@
 .legal li{margin:0 0 5px}
 .legal li::marker{color:var(--orange)}
 .legal strong{color:var(--ink);font-weight:800}
-.legal a{color:var(--orange-dark);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.legal a{color:var(--orange-dark);text-decoration:underline;text-underline-offset:2px;word-break:normal;overflow-wrap:anywhere}
 
 /* 인용 박스 (핵심 고지) */
 .legal .note{
