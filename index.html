@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>멍냥 팩폭 사주 — 만세력으로 보는 진짜 사주팔자</title>
+<meta name="description" content="생년월일시만 넣으면 만세력으로 계산한 사주팔자 8글자와 오행 분포, 멍냥 도사의 3줄 팩폭을 무료로. 정밀 리포트는 이용권 코드로 열람.">
+<meta property="og:title" content="멍냥 팩폭 사주">
+<meta property="og:description" content="당신 사주, 뼈 때리게 보여드립니다. 무료 사주팔자 + 3줄 팩폭.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFF9F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🔮</span>
+      <span class="brand-name">멍냥 팩폭 사주</span>
+    </div>
+    <span class="brand-sub">무료 사주팔자</span>
+  </header>
+
+  <main>
+    <!-- ============ 입력 화면 ============ -->
+    <section id="viewForm">
+      <div class="hero">
+        <p class="eyebrow">만세력 계산 · 오행 분석 · 3줄 팩폭</p>
+        <h1>당신 사주,<br><span class="hl">뼈 때리게</span> 보여드립니다</h1>
+        <p class="hero-sub">생년월일시만 넣으면 진짜 사주팔자 8글자와 오행 분포를 계산하고,
+          멍냥 도사가 3줄로 팩폭합니다. 30초면 끝나요.</p>
+        <div class="masters">
+          <div class="master">
+            <img src="assets/dog.webp" alt="복슬 강아지 도사" loading="eager" width="140" height="140">
+            <span>복슬 강아지 도사</span>
+          </div>
+          <div class="master">
+            <img src="assets/cat.webp" alt="순둥 치즈냥이 도사" loading="eager" width="140" height="140">
+            <span>순둥 치즈냥이 도사</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="sajuForm" class="card form" novalidate>
+        <div class="field">
+          <label for="name">이름 <span class="opt">(선택)</span></label>
+          <input id="name" name="name" type="text" maxlength="12" placeholder="예) 도연" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <span class="label">성별</span>
+          <div class="seg" role="group" aria-label="성별">
+            <button type="button" class="seg-btn is-on" data-gender="f">여성</button>
+            <button type="button" class="seg-btn" data-gender="m">남성</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">달력</span>
+          <div class="seg" role="group" aria-label="달력">
+            <button type="button" class="seg-btn is-on" data-cal="solar">양력</button>
+            <button type="button" class="seg-btn" data-cal="lunar">음력</button>
+            <button type="button" class="seg-btn seg-leap" data-leap="1" hidden>윤달</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="birth">생년월일</label>
+          <div class="date-row">
+            <div class="sel-wrap">
+              <select id="bYear" aria-label="태어난 해"></select>
+            </div>
+            <div class="sel-wrap">
+              <select id="bMonth" aria-label="태어난 달"></select>
+            </div>
+            <div class="sel-wrap">
+              <select id="bDay" aria-label="태어난 날"></select>
+            </div>
+          </div>
+          <p class="hint" id="dateHint">양력 기준으로 입력해 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label for="bHour">태어난 시간</label>
+          <div class="date-row time-row">
+            <div class="sel-wrap">
+              <select id="bHour" aria-label="태어난 시"></select>
+            </div>
+            <div class="sel-wrap">
+              <select id="bMinute" aria-label="태어난 분"></select>
+            </div>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="unknownTime">
+            <span>태어난 시간을 몰라요 (시주 제외하고 3주로 계산)</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span class="label">도사를 고르세요</span>
+          <div class="seg seg-master" role="group" aria-label="도사 선택">
+            <button type="button" class="seg-btn is-on" data-master="dog">🐶 복슬 강아지</button>
+            <button type="button" class="seg-btn" data-master="cat">🐱 순둥 치즈냥이</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">무료로 내 사주 보기</button>
+        <p class="privacy">입력한 정보는 저장되지 않고 이 기기 안에서만 계산됩니다.</p>
+        <p class="error" id="formError" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- ============ 결과 화면 ============ -->
+    <section id="viewResult" hidden>
+      <div class="result-top">
+        <button type="button" class="btn-ghost" id="backBtn">← 다시 입력</button>
+      </div>
+
+      <div class="saju-card" id="sajuCard">
+        <div class="saju-head">
+          <div>
+            <p class="saju-name" id="resName">사주</p>
+            <p class="saju-meta" id="resMeta"></p>
+          </div>
+          <span class="badge" id="resBadge">신강</span>
+        </div>
+        <div class="pillars" id="pillars"></div>
+        <p class="saju-note" id="resNote"></p>
+      </div>
+
+      <div class="card chart-card">
+        <h2 class="card-title">오행 분포</h2>
+        <div class="ohaeng" id="ohaeng"></div>
+      </div>
+
+      <div class="say" id="sayBox">
+        <div class="say-master">
+          <img id="sayImg" src="assets/dog.webp" alt="도사" width="72" height="72">
+        </div>
+        <div class="bubble">
+          <p class="bubble-who" id="sayWho">복슬 강아지 도사</p>
+          <p class="bubble-greet" id="sayGreet"></p>
+          <ol class="bubble-lines" id="sayLines"></ol>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-soft" id="cardBtn">📸 요약 카드 저장</button>
+        <button type="button" class="btn btn-primary" id="gotoReportBtn">정밀 리포트 보기 →</button>
+      </div>
+
+      <!-- 잠금 영역 -->
+      <div id="lockArea" class="lock-area">
+        <div class="card locked">
+          <div class="locked-head">
+            <h2 class="card-title">정밀 사주 리포트 <span class="soon">6 섹션 · 12페이지 분량</span></h2>
+            <ul class="locked-list">
+              <li>1. 타고난 본캐 &amp; 정밀 팩폭</li>
+              <li>2. 재물운 &amp; 돈 새는 구멍</li>
+              <li>3. 연애운 · 이상형 · 피할 인연</li>
+              <li>4. 일·부업·크리에이터 적성</li>
+              <li>5. 2026~2027 흐름 &amp; 월별 포인트</li>
+              <li>6. 도사의 마지막 한마디 (+ 인쇄·PDF 저장)</li>
+            </ul>
+          </div>
+          <div class="blur-preview" id="blurPreview" aria-hidden="true"></div>
+        </div>
+
+        <div class="card buy">
+          <p class="buy-price">정밀 사주 리포트 전체 보기 <b id="priceLabel">3,900원</b></p>
+          <p class="buy-note" id="buyNote"></p>
+          <a class="btn btn-primary btn-block" id="buyBtn" href="#" target="_blank" rel="noopener">구매하고 코드 받기</a>
+          <p class="buy-or">이미 이용권 코드가 있다면</p>
+          <div class="code-row">
+            <input id="codeInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+                   placeholder="MN-XXXX-XXXX" aria-label="이용권 코드" maxlength="16">
+            <button type="button" class="btn btn-dark" id="codeBtn">열기</button>
+          </div>
+          <p class="error" id="codeError" role="alert" hidden></p>
+          <button type="button" class="sample-btn" id="sampleBtn" hidden>체험용으로 먼저 열어보기 (테스트)</button>
+        </div>
+      </div>
+
+      <!-- 열린 리포트 -->
+      <div id="reportArea" hidden>
+        <div class="report-head">
+          <p class="report-tag" id="reportTag">정밀 리포트</p>
+          <h2 id="reportTitle">사주 정밀 리포트</h2>
+          <p class="report-sub" id="reportSub"></p>
+        </div>
+        <div id="reportBody"></div>
+        <div class="report-foot">
+          <button type="button" class="btn btn-soft btn-block" id="printBtn">🖨 인쇄 / PDF 저장</button>
+          <button type="button" class="btn btn-ghost btn-block" id="cardBtn2">📸 요약 카드 저장</button>
+          <p class="disclaimer">이 리포트는 사주 원국을 기준으로 쓴 재미용 해석입니다. 의학·법률·투자 판단의 근거가 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="foot-brand">멍냥 팩폭 사주</p>
+    <p class="foot-line" id="footCalc"></p>
+    <p class="foot-line" id="footOwner"></p>
+    <p class="foot-line" id="footBusiness"></p>
+    <p class="foot-line" id="footContact"></p>
+    <p class="foot-note" id="footNote"></p>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="codes.js"></script>
+<script src="saju.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
