@@ -35,6 +35,10 @@
 .legal li::marker{color:var(--orange)}
 .legal strong{color:var(--ink);font-weight:800}
 .legal a{color:var(--orange-dark);text-decoration:underline;text-underline-offset:2px;word-break:normal;overflow-wrap:anywhere}
+.legal code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+  color:var(--orange-dark);white-space:nowrap;word-break:normal;
+}
 
 /* 인용 박스 (핵심 고지) */
 .legal .note{
