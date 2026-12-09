@@ -233,6 +233,21 @@ footer{
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* 데스크톱에서도 모바일 앱처럼 보이게 */
+@media (min-width:700px){
+  body{background:
+    radial-gradient(1100px 520px at 50% -8%, #FFE8D4 0%, rgba(255,232,212,0) 62%),
+    linear-gradient(180deg,#FFF9F2 0%,#FDF3E9 100%);
+    background-attachment:fixed;
+    padding:24px 0 40px;
+  }
+  .app{
+    background:#FFFDFA;border:1px solid var(--line);border-radius:30px;
+    padding:6px 22px 34px;box-shadow:0 24px 70px rgba(96,64,32,.12);
+  }
+  .topbar{padding-top:16px}
+}
+
 @media (max-width:380px){
   h1{font-size:26px}
   .pillar .p-stem,.pillar .p-branch{font-size:25px}
