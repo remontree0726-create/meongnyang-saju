@@ -256,11 +256,14 @@
 
     var nameTxt = chart.name ? chart.name : '나의 사주';
     $('#resName').textContent = nameTxt;
-    var calTxt = chart.input.calendar === 'lunar' ? '음력' : '양력';
-    var lun = chart.lunar;
-    var meta = chart.solar.y + '.' + pad(chart.solar.m) + '.' + pad(chart.solar.d) +
-      ' (' + calTxt + (lun && lun.leap ? ' 윤달' : '') + ')' +
-      (chart.timeKnown ? ' ' + pad(chart.hour) + ':' + pad(chart.minute) : ' 시간 모름') +
+    var meta;
+    if (chart.input.calendar === 'lunar') {
+      meta = '음력 ' + chart.input.year + '.' + pad(chart.input.month) + '.' + pad(chart.input.day) +
+        (chart.input.leap ? '(윤달)' : '') + ' → 양력 ' + chart.solar.y + '.' + pad(chart.solar.m) + '.' + pad(chart.solar.d);
+    } else {
+      meta = '양력 ' + chart.solar.y + '.' + pad(chart.solar.m) + '.' + pad(chart.solar.d);
+    }
+    meta += (chart.timeKnown ? ' ' + pad(chart.hour) + ':' + pad(chart.minute) : ' · 시간 모름') +
       ' · ' + (chart.gender === 'm' ? '남' : '여');
     $('#resMeta').textContent = meta;
     $('#resBadge').textContent = chart.strength;
