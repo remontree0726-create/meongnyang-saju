@@ -14,9 +14,10 @@
 | --- | --- |
 | `PRICE_LABEL` | 표시 가격 (기본 `3,900원`) |
 | `PURCHASE_CHANNEL` | 판매 창구 이름 (기본 `네이버 스마트스토어`) |
-| `PURCHASE_URL` | 스마트스토어 상품 주소. 비우면 "오픈 준비 중" 안내 |
+| `PURCHASE_URL` | 스마트스토어 상품 URL. 비우면 "오픈 준비 중" 안내 |
 | `SAMPLE_UNLOCK_ENABLED` | 테스트용 체험 버튼 표시 여부 |
-| `FOOTER_*` | 사업자 정보·문의 |
+| `FOOTER_BUSINESS` · `FOOTER_CONTACT` | 푸터 상호·문의 |
+| `FOOTER_STORE_URL` | 판매처(스마트스토어) 링크. 비우면 표시 안 함 |
 
 ## 이용권 코드
 

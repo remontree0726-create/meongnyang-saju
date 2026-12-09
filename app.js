@@ -148,7 +148,7 @@
   function applyConfig() {
     $('#priceLabel').textContent = C.PRICE_LABEL;
     $('#buyNote').textContent = C.PURCHASE_NOTE;
-    // 푸터(사업자 정보·약관 링크)는 footer.js 가 config.js 값을 읽어 그립니다.
+    // 푸터(상호·문의·약관 링크)는 footer.js 가 config.js 값을 읽어 그립니다.
     var buy = $('#buyBtn');
     var channel = C.PURCHASE_CHANNEL || '스마트스토어';
     if (!C.PURCHASE_URL) {
