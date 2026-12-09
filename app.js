@@ -150,11 +150,16 @@
     $('#footContact').textContent = C.FOOTER_CONTACT;
     $('#footNote').textContent = C.FOOTER_NOTE;
     var buy = $('#buyBtn');
+    var channel = C.PURCHASE_CHANNEL || '스마트스토어';
     if (!C.PURCHASE_URL) {
       buy.parentElement.classList.add('is-empty');
-      buy.textContent = '구매 페이지 준비 중입니다';
-      buy.addEventListener('click', function (e) { e.preventDefault(); toast('곧 열립니다. 조금만 기다려 주세요!'); });
+      buy.textContent = channel + ' 오픈 준비 중입니다';
+      buy.addEventListener('click', function (e) {
+        e.preventDefault();
+        toast(channel + ' 링크를 준비하고 있어요. 조금만 기다려 주세요!');
+      });
     } else {
+      buy.textContent = C.PURCHASE_BUTTON_TEXT || (channel + '에서 이용권 구매하기');
       buy.href = C.PURCHASE_URL;
     }
     if (C.SAMPLE_UNLOCK_ENABLED) {
