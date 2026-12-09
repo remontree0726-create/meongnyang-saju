@@ -465,7 +465,7 @@
     x.fillText('만세력으로 계산한 진짜 사주팔자', 72, 130);
 
     // 메인 카드
-    var cardTop = 172, cardH = 548;
+    var cardTop = 168, cardH = 520;
     x.fillStyle = '#1E2A44';
     roundRect(x, 56, cardTop, W - 112, cardH, 40); x.fill();
 
@@ -488,7 +488,7 @@
       var px = 96 + i * (pw + 12);
       var py = cardTop + 182;
       x.fillStyle = 'rgba(255,255,255,0.08)';
-      roundRect(x, px, py, pw, 330, 24); x.fill();
+      roundRect(x, px, py, pw, 316, 24); x.fill();
       x.textAlign = 'center';
       x.fillStyle = '#8E99B4'; x.font = '700 22px ' + F;
       x.fillText(p.label, px + pw / 2, py + 38);
@@ -516,9 +516,9 @@
     // 오행 바
     var counts = chart.ohaeng, total = counts.reduce(function (a, b) { return a + b; }, 0) || 1;
     x.fillStyle = '#20242F'; x.font = '800 29px ' + F;
-    x.fillText('오행 분포', 72, 800);
+    x.fillText('오행 분포', 72, 758);
     counts.forEach(function (n, i) {
-      var by = 846 + i * 58;
+      var by = 802 + i * 52;
       x.fillStyle = '#3B3F4A'; x.font = '800 25px ' + F;
       x.fillText(MN.ELS[i], 72, by + 24);
       x.fillStyle = '#F1E4D6';
@@ -531,20 +531,22 @@
 
     // 3줄 팩폭
     x.fillStyle = '#20242F'; x.font = '800 29px ' + F;
-    x.fillText('도사의 3줄 팩폭', 72, 1148);
+    x.fillText('도사의 3줄 팩폭', 72, 1086);
     x.fillStyle = '#3B3F4A'; x.font = '600 26px ' + F;
     var lines = CT.freeLines(chart);
     lines.forEach(function (l, i) {
       var t = clipLine(l, 34);
       x.fillStyle = MN.EL_COLOR['화'];
-      x.fillText('•', 72, 1206 + i * 48);
+      x.fillText('•', 72, 1140 + i * 50);
       x.fillStyle = '#3B3F4A';
-      x.fillText(t, 102, 1206 + i * 48);
+      x.fillText(t, 102, 1140 + i * 50);
     });
 
     // 하단
+    x.fillStyle = '#EADCCD';
+    x.fillRect(72, 1272, W - 144, 1.5);
     x.fillStyle = '#9A938C'; x.font = '700 24px ' + F;
-    x.fillText('무료로 내 사주 보기', 72, 1318);
+    x.fillText('나도 사주 보러 가기', 72, 1318);
     x.fillStyle = '#E85F2B';
     x.textAlign = 'right';
     x.fillText('meongnyang-saju.github.io/meongnyang-saju', W - 72, 1318);
