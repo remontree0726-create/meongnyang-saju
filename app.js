@@ -21,6 +21,10 @@
 
   /* ---------- 초기화 ---------- */
   function init() {
+    // ?reset=1 : 이 기기에 기억된 이용권 인증을 지운다 (공용 기기에서 쓰는 용도)
+    if (/[?&]reset=1/.test(location.search)) {
+      try { localStorage.removeItem('mn_unlocked_hash'); } catch (e) {}
+    }
     fillSelects();
     bindSegments();
     bindForm();
