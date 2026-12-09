@@ -211,7 +211,7 @@
     var y = input.year, m = input.month, d = input.day;
     var lunarInfo = null;
     if (input.calendar === 'lunar') {
-      var conv = lunarToSolar(y, m, d, input.leap);
+      var conv = lunarToSolar(y, m, !!input.leap, d);
       if (!conv) return { error: 'lunar_convert' };
       lunarInfo = { y: y, m: m, d: d, leap: !!input.leap };
       y = conv.y; m = conv.m; d = conv.d;
