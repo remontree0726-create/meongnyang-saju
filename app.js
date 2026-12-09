@@ -518,7 +518,7 @@
 
     // 도사 이미지 (카드 우측 상단)
     var master = await loadImg(chart.master === 'cat' ? 'assets/cat.webp?v=2' : 'assets/dog.webp?v=2');
-    if (master) x.drawImage(master, W - 232, cardTop + 22, 136, 136);
+    if (master) x.drawImage(master, W - 264, cardTop + 16, 168, 168);
 
     // 오행 바
     var counts = chart.ohaeng, total = counts.reduce(function (a, b) { return a + b; }, 0) || 1;
