@@ -448,6 +448,8 @@
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var x = cv.getContext('2d');
+    var F = '"Noto Sans KR", sans-serif';
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
 
     // 배경
     var g = x.createLinearGradient(0, 0, W, H);
@@ -456,85 +458,97 @@
 
     // 상단 브랜드
     x.fillStyle = '#E85F2B';
-    x.font = '700 30px "Noto Sans KR", sans-serif';
-    x.fillText('멍냥 팩폭 사주', 72, 96);
-    x.fillStyle = '#78716B';
-    x.font = '400 24px "Noto Sans KR", sans-serif';
-    x.fillText('만세력으로 계산한 진짜 사주팔자', 72, 134);
+    x.font = '700 30px ' + F;
+    x.fillText('멍냥 팩폭 사주', 72, 92);
+    x.fillStyle = '#9A938C';
+    x.font = '400 23px ' + F;
+    x.fillText('만세력으로 계산한 진짜 사주팔자', 72, 130);
 
     // 메인 카드
+    var cardTop = 172, cardH = 548;
     x.fillStyle = '#1E2A44';
-    roundRect(x, 56, 176, W - 112, 560, 40); x.fill();
+    roundRect(x, 56, cardTop, W - 112, cardH, 40); x.fill();
+
     x.fillStyle = '#FFC97A';
-    x.font = '800 26px "Noto Sans KR", sans-serif';
-    var badge = chart.strength;
-    x.fillText(badge, 96, 236);
+    x.font = '800 26px ' + F;
+    x.fillText(chart.strength, 96, cardTop + 58);
 
     x.fillStyle = '#FFFFFF';
-    x.font = '900 44px "Noto Sans KR", sans-serif';
-    x.fillText(chart.name ? chart.name + '님의 사주' : '나의 사주', 96, 296);
+    x.font = '900 42px ' + F;
+    x.fillText(chart.name ? chart.name + '님의 사주' : '나의 사주', 96, cardTop + 112);
 
     x.fillStyle = '#A9B2C8';
-    x.font = '400 24px "Noto Sans KR", sans-serif';
+    x.font = '400 23px ' + F;
     x.fillText(chart.solar.y + '.' + pad(chart.solar.m) + '.' + pad(chart.solar.d) +
-      ' · ' + (chart.timeKnown ? pad(chart.hour) + ':' + pad(chart.minute) : '시간 모름'), 96, 334);
+      ' · ' + (chart.timeKnown ? pad(chart.hour) + ':' + pad(chart.minute) : '시간 모름'), 96, cardTop + 148);
 
     // 4기둥
     var pw = (W - 192 - 36) / 4;
     chart.pillars.forEach(function (p, i) {
       var px = 96 + i * (pw + 12);
+      var py = cardTop + 182;
       x.fillStyle = 'rgba(255,255,255,0.08)';
-      roundRect(x, px, 372, pw, 320, 24); x.fill();
+      roundRect(x, px, py, pw, 330, 24); x.fill();
       x.textAlign = 'center';
-      x.fillStyle = '#8E99B4'; x.font = '700 22px "Noto Sans KR", sans-serif';
-      x.fillText(p.label, px + pw / 2, 412);
+      x.fillStyle = '#8E99B4'; x.font = '700 22px ' + F;
+      x.fillText(p.label, px + pw / 2, py + 38);
       if (p.stem !== null) {
-        x.fillStyle = '#FFD9B8'; x.font = '700 76px "Noto Sans KR", serif';
-        x.fillText(MN.STEMS[p.stem].ch, px + pw / 2, 502);
-        x.fillText(MN.BRANCHES[p.branch].ch, px + pw / 2, 588);
-        x.fillStyle = '#C9D0E2'; x.font = '400 24px "Noto Sans KR", sans-serif';
-        x.fillText(MN.STEMS[p.stem].ko + MN.BRANCHES[p.branch].ko, px + pw / 2, 634);
-        x.fillStyle = '#A9B2C8'; x.font = '400 20px "Noto Sans KR", sans-serif';
-        x.fillText(p.tenGodStem === '일간' ? '일간' : p.tenGodStem, px + pw / 2, 668);
+        x.fillStyle = '#FFD9B8'; x.font = '700 78px ' + F;
+        x.fillText(MN.STEMS[p.stem].ch, px + pw / 2, py + 138);
+        x.fillText(MN.BRANCHES[p.branch].ch, px + pw / 2, py + 224);
+        x.fillStyle = '#C9D0E2'; x.font = '400 23px ' + F;
+        x.fillText(MN.STEMS[p.stem].ko + MN.BRANCHES[p.branch].ko, px + pw / 2, py + 272);
+        x.fillStyle = '#8E99B4'; x.font = '400 20px ' + F;
+        x.fillText(p.tenGodStem === '일간' ? '일간' : p.tenGodStem, px + pw / 2, py + 306);
       } else {
-        x.fillStyle = '#6C7690'; x.font = '700 60px "Noto Sans KR", sans-serif';
-        x.fillText('–', px + pw / 2, 520);
-        x.fillStyle = '#8E99B4'; x.font = '400 22px "Noto Sans KR", sans-serif';
-        x.fillText('시간 모름', px + pw / 2, 570);
+        x.fillStyle = '#6C7690'; x.font = '700 60px ' + F;
+        x.fillText('–', px + pw / 2, py + 160);
+        x.fillStyle = '#8E99B4'; x.font = '400 22px ' + F;
+        x.fillText('시간 모름', px + pw / 2, py + 210);
       }
       x.textAlign = 'left';
     });
 
+    // 도사 이미지 (카드 우측 상단)
+    var master = await loadImg(chart.master === 'cat' ? 'assets/cat.webp' : 'assets/dog.webp');
+    if (master) x.drawImage(master, W - 232, cardTop + 22, 136, 136);
+
     // 오행 바
     var counts = chart.ohaeng, total = counts.reduce(function (a, b) { return a + b; }, 0) || 1;
-    x.fillStyle = '#20242F'; x.font = '800 30px "Noto Sans KR", sans-serif';
-    x.fillText('오행 분포', 72, 812);
+    x.fillStyle = '#20242F'; x.font = '800 29px ' + F;
+    x.fillText('오행 분포', 72, 800);
     counts.forEach(function (n, i) {
-      var by = 862 + i * 62;
-      x.fillStyle = '#3B3F4A'; x.font = '800 26px "Noto Sans KR", sans-serif';
-      x.fillText(MN.ELS[i], 72, by + 26);
+      var by = 846 + i * 58;
+      x.fillStyle = '#3B3F4A'; x.font = '800 25px ' + F;
+      x.fillText(MN.ELS[i], 72, by + 24);
       x.fillStyle = '#F1E4D6';
-      roundRect(x, 132, by + 6, W - 300, 26, 13); x.fill();
+      roundRect(x, 126, by + 5, W - 300, 24, 12); x.fill();
       x.fillStyle = MN.EL_COLOR[MN.ELS[i]];
-      roundRect(x, 132, by + 6, Math.max(18, (W - 300) * (n / total)), 26, 13); x.fill();
-      x.fillStyle = '#78716B'; x.font = '700 24px "Noto Sans KR", sans-serif';
-      x.fillText(n + '개', W - 140, by + 28);
+      roundRect(x, 126, by + 5, Math.max(16, (W - 300) * (n / total)), 24, 12); x.fill();
+      x.fillStyle = '#78716B'; x.font = '700 23px ' + F;
+      x.fillText(n + '개', W - 148, by + 26);
     });
 
     // 3줄 팩폭
+    x.fillStyle = '#20242F'; x.font = '800 29px ' + F;
+    x.fillText('도사의 3줄 팩폭', 72, 1148);
+    x.fillStyle = '#3B3F4A'; x.font = '600 26px ' + F;
     var lines = CT.freeLines(chart);
-    x.fillStyle = '#20242F'; x.font = '800 30px "Noto Sans KR", sans-serif';
-    x.fillText('도사의 3줄 팩폭', 72, 1200);
-    x.fillStyle = '#3B3F4A'; x.font = '600 25px "Noto Sans KR", sans-serif';
-    var txt = lines.join(' ');
-    wrapText(x, txt, 72, 1246, W - 144, 38, 2);
+    lines.forEach(function (l, i) {
+      var t = clipLine(l, 34);
+      x.fillStyle = MN.EL_COLOR['화'];
+      x.fillText('•', 72, 1206 + i * 48);
+      x.fillStyle = '#3B3F4A';
+      x.fillText(t, 102, 1206 + i * 48);
+    });
 
     // 하단
-    x.fillStyle = '#E85F2B'; x.font = '700 26px "Noto Sans KR", sans-serif';
-    x.fillText('meongnyang-saju.github.io/meongnyang-saju', 72, 1322);
-
-    var master = await loadImg(chart.master === 'cat' ? 'assets/cat.webp' : 'assets/dog.webp');
-    if (master) x.drawImage(master, W - 250, 1080, 190, 190);
+    x.fillStyle = '#9A938C'; x.font = '700 24px ' + F;
+    x.fillText('무료로 내 사주 보기', 72, 1318);
+    x.fillStyle = '#E85F2B';
+    x.textAlign = 'right';
+    x.fillText('meongnyang-saju.github.io/meongnyang-saju', W - 72, 1318);
+    x.textAlign = 'left';
 
     cv.toBlob(function (blob) {
       if (!blob) { toast('카드를 만들지 못했어요'); return; }
@@ -546,6 +560,14 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       toast('요약 카드를 저장했어요. SNS에 올려보세요!');
     }, 'image/png');
+  }
+
+  // 카드용 한 줄 클리핑: 첫 문장 우선, 길면 말줄임
+  function clipLine(text, max) {
+    var first = text.split(/(?<=[.!?])\s/)[0];
+    var t = (first.length >= 8 ? first : text);
+    if (t.length > max) t = t.slice(0, max - 1) + '…';
+    return t;
   }
 
   function wrapText(ctx, text, x0, y0, maxW, lh, maxLines) {
