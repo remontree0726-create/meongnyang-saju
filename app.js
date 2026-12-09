@@ -308,8 +308,8 @@
 
     // 도사 말
     var lines = CT.freeLines(chart);
-    $('#sayImg').src = chart.master === 'cat' ? 'assets/cat.webp' : 'assets/dog.webp';
-    $('#sayWho').textContent = chart.master === 'cat' ? '순둥 치즈냥이 도사' : '복슬 강아지 도사';
+    $('#sayImg').src = chart.master === 'cat' ? 'assets/cat.webp?v=2' : 'assets/dog.webp?v=2';
+    $('#sayWho').textContent = chart.master === 'cat' ? '시크 턱시도냥 도사' : '복슬 팩폭 강아지 도사';
     $('#sayGreet').textContent = CT.greeting(chart);
     $('#sayLines').innerHTML = lines.map(function (l) { return '<li>' + CT.escapeHtml(l) + '</li>'; }).join('');
 
@@ -419,7 +419,7 @@
     $('#reportTitle').textContent = (chart.name ? chart.name + '님' : '나의') + ' 사주 정밀 리포트';
     $('#reportSub').textContent = chart.solar.y + '.' + pad(chart.solar.m) + '.' + pad(chart.solar.d) +
       (chart.timeKnown ? ' ' + pad(chart.hour) + '시' : ' (시간 모름)') + ' · ' + chart.strength +
-      ' · ' + (chart.master === 'cat' ? '순둥 치즈냥이 도사' : '복슬 강아지 도사');
+      ' · ' + (chart.master === 'cat' ? '시크 턱시도냥 도사' : '복슬 팩폭 강아지 도사');
 
     var body = '';
     CT.report(chart).forEach(function (s) {
@@ -517,7 +517,7 @@
     });
 
     // 도사 이미지 (카드 우측 상단)
-    var master = await loadImg(chart.master === 'cat' ? 'assets/cat.webp' : 'assets/dog.webp');
+    var master = await loadImg(chart.master === 'cat' ? 'assets/cat.webp?v=2' : 'assets/dog.webp?v=2');
     if (master) x.drawImage(master, W - 232, cardTop + 22, 136, 136);
 
     // 오행 바
@@ -556,7 +556,7 @@
     x.fillText('나도 사주 보러 가기', 72, 1318);
     x.fillStyle = '#E85F2B';
     x.textAlign = 'right';
-    x.fillText('meongnyang-saju.github.io/meongnyang-saju', W - 72, 1318);
+    x.fillText('remontree0726-create.github.io/meongnyang-saju', W - 72, 1318);
     x.textAlign = 'left';
 
     cv.toBlob(function (blob) {
