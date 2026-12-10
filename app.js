@@ -328,10 +328,11 @@
 
   /* ---------- 이용권 코드 ---------- */
   function normalizeCode(raw) {
+    // 12자리 코드: MN-XXXX-XXXX-XXXX. MN 접두어는 있어도 없어도 된다.
     var s = (raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (s.indexOf('MN') === 0) s = s.slice(2);
-    if (s.length !== 8) return null;
-    return 'MN-' + s.slice(0, 4) + '-' + s.slice(4);
+    if (s.length === 14 && s.indexOf('MN') === 0) s = s.slice(2);
+    if (s.length !== 12) return null;
+    return 'MN-' + s.slice(0, 4) + '-' + s.slice(4, 8) + '-' + s.slice(8, 12);
   }
 
   async function sha256Hex(str) {
@@ -354,7 +355,7 @@
     $('#codeInput').addEventListener('input', function () {
       var el = this, pos = el.selectionStart;
       var v = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (v.length > 10 && v.indexOf('MN') === 0) v = v.slice(0, 10);
+      if (v.length > 14) v = v.slice(0, 14); // MN + 12자
       el.value = v;
     });
     // 이전에 열었던 코드 기억
@@ -373,7 +374,7 @@
     err.hidden = true;
     var code = normalizeCode($('#codeInput').value);
     if (!code) {
-      err.textContent = '코드 형식이 아니에요. MN-XXXX-XXXX 형태로 입력해 주세요.';
+      err.textContent = '코드 형식이 아니에요. MN-XXXX-XXXX-XXXX 형태로 입력해 주세요.';
       err.hidden = false;
       return;
     }
