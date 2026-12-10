@@ -25,7 +25,7 @@ window.MN_CONFIG = {
   // 값이 비어 있거나 "(" 로 시작하는 자리표시자면 footer.js 가 그 줄을 아예 그리지 않습니다.
   // 사업장 주소·사업자 정보는 푸터에 넣지 않습니다(스마트스토어 판매자 정보에 기재).
   FOOTER_BUSINESS: '상호 블랙 레몬(black remon) · 대표 이도연',
-  FOOTER_CONTACT: 'dolee0726@naver.com',
+  FOOTER_CONTACT: 'remontree0726@gmail.com',
   // 네이버 스마트스토어 판매처 링크. 값이 있으면 "· 판매처 네이버 스마트스토어" 가 붙습니다.
   FOOTER_STORE_URL: '',
   FOOTER_NOTE: '이 서비스는 재미로 보는 사주 해석이며, 의학적·법률적·투자 판단의 근거가 아닙니다.',
