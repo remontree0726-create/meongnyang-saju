@@ -9,12 +9,12 @@ window.MN_CONFIG = {
   PURCHASE_CHANNEL: '네이버 스마트스토어',
   // 스마트스토어 상품 페이지 URL(https://smartstore.naver.com/...).
   // 빈 문자열이면 "준비 중" 안내가 표시되고, 링크를 넣는 순간 버튼이 활성화됩니다.
-  PURCHASE_URL: '',
+  PURCHASE_URL: 'https://smartstore.naver.com/blackremon/products/13940284604',
   PURCHASE_BUTTON_TEXT: '네이버 스마트스토어에서 이용권 구매하기',
   PURCHASE_NOTE: '스마트스토어에서 결제하면 주문 후 이용권 코드를 보내드립니다. 받은 코드를 아래에 입력하면 정밀 리포트가 열립니다.',
 
   // 도연님 테스트·캡처용 체험 버튼 (실서비스 오픈 시 false 로 바꾸면 사라집니다)
-  SAMPLE_UNLOCK_ENABLED: true,
+  SAMPLE_UNLOCK_ENABLED: false,
 
   // ── 브랜드 ────────────────────────────────
   BRAND: '멍냥 팩폭 사주',
